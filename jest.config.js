@@ -9,4 +9,5 @@ module.exports = {
     ...tsJestTransformCfg,
   },
   testPathIgnorePatterns: ["/node_modules/", "\\.d\\.ts$"],
+  transformIgnorePatterns: ["/node_modules/(?!p-limit|p-retry|yocto-queue)/"],
 };

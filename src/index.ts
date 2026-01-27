@@ -6,6 +6,7 @@ import { ClawdbotProtocolClient } from './protocol/client';
 import { MethodResult } from './protocol/types';
 import * as fs from 'fs';
 import * as path from 'path';
+import { validateCliArgs } from './validation/schemas';
 
 interface CLIArgs {
   host: string;
@@ -18,7 +19,7 @@ interface CLIArgs {
 }
 
 function parseArgs(): CLIArgs {
-  const args: CLIArgs = {
+  const args: Partial<CLIArgs> = {
     host: '127.0.0.1',
     port: 18789,
     probeAll: false,
@@ -70,7 +71,7 @@ function parseArgs(): CLIArgs {
     }
   }
 
-  return args;
+  return validateCliArgs(args);
 }
 
 function printHelp(): void {

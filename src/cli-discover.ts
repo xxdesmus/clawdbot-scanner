@@ -5,6 +5,7 @@ import { ShodanClient } from './discovery/shodan';
 import { MDNSDiscovery } from './discovery/mdns';
 import { TargetList } from './discovery/targets';
 import { Target, ShodanHost } from './discovery/types';
+import { validateEnvConfig } from './validation/schemas';
 
 dotenv.config();
 
@@ -43,7 +44,8 @@ export function parseArgs(argv: string[]): DiscoveryOptions {
 }
 
 async function discoverFromShodan(limit: number): Promise<Target[]> {
-  const apiKey = process.env.SHODAN_API_KEY;
+  const env = validateEnvConfig(process.env as any);
+  const apiKey = env.shodanApiKey;
   
   if (!apiKey) {
     throw new Error('SHODAN_API_KEY environment variable is required');

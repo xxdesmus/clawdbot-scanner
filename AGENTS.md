@@ -24,6 +24,7 @@ npm run test:watch               # Watch mode for TDD
 npm test -- fingerprint.test.ts  # Run single test file
 npm test -- -t "test name"       # Run specific test by name
 jest src/analysis/__tests__/     # Run tests in directory
+npm run ci:check                 # Run full CI check (lint + typecheck + test + audit)
 ```
 
 **Test File Locations:**
@@ -32,8 +33,9 @@ jest src/analysis/__tests__/     # Run tests in directory
 
 ### Linting
 ```bash
-# No linter configured - relies on TypeScript strict mode
-tsc --noEmit           # Type check without compilation
+npm run lint          # Run ESLint with TypeScript support
+npm run lint:fix      # Run ESLint and fix auto-fixable issues
+npm run typecheck     # Type check without compilation
 ```
 
 ## Project Structure
@@ -50,6 +52,8 @@ src/
 │   └── __tests__/     # Co-located tests
 ├── output/            # Database & reporting
 │   └── __tests__/
+├── validation/        # Input validation schemas
+├── utils/             # Utility functions (limiter, retry)
 ├── index.ts           # Scanner CLI
 ├── cli-analyze.ts     # Analysis CLI
 ├── cli-discover.ts    # Discovery CLI

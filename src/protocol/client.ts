@@ -12,6 +12,8 @@ import {
 } from './types';
 import { HandshakeManager, HandshakeOptions } from './handshake';
 import { ALL_METHODS, getMethodParams } from './methods';
+import { validateFrame } from '../validation/schemas';
+import { SimpleLimiter } from '../utils/limiter';
 
 export interface ClientOptions {
   connectionTimeout?: number;
@@ -19,6 +21,11 @@ export interface ClientOptions {
   authToken?: string;
   clientId?: string;
   debug?: boolean;
+  maxFrameBytes?: number;
+  reconnect?: {
+    attempts: number;
+    delayMs: number;
+  };
 }
 
 export class ClawdbotProtocolClient extends EventEmitter {
@@ -35,6 +42,9 @@ export class ClawdbotProtocolClient extends EventEmitter {
   private connected: boolean = false;
   private handshakeComplete: boolean = false;
   private eventLog: ServerEvent[] = [];
+  private reconnectAttemptsRemaining: number = 0;
+  private initialReconnectAttempts: number = 0;
+  private probeLimiter = new SimpleLimiter(1);
 
   constructor(options: ClientOptions = {}) {
     super();
@@ -44,6 +54,10 @@ export class ClawdbotProtocolClient extends EventEmitter {
       debug: options.debug || false,
       ...options
     };
+
+    this.initialReconnectAttempts = options.reconnect?.attempts || 0;
+    this.reconnectAttemptsRemaining = this.initialReconnectAttempts;
+    this.probeLimiter = new SimpleLimiter(1);
   }
 
   /**
@@ -69,6 +83,7 @@ export class ClawdbotProtocolClient extends EventEmitter {
       this.ws.on('open', () => {
         clearTimeout(timeout);
         this.connected = true;
+        this.reconnectAttemptsRemaining = this.initialReconnectAttempts;
         this.log('WebSocket connection established');
         this.emit('connected');
         resolve();
@@ -80,14 +95,20 @@ export class ClawdbotProtocolClient extends EventEmitter {
 
       this.ws.on('error', (error: Error) => {
         this.log(`WebSocket error: ${error.message}`);
-        this.emit('error', error);
+        if (this.listenerCount('error') > 0) {
+          this.emit('error', error);
+        }
+        this.failAllPending(new Error(`Client error: ${error.message}`));
+        this.scheduleReconnect();
       });
 
       this.ws.on('close', (code: number, reason: Buffer) => {
         this.log(`WebSocket closed: ${code} - ${reason.toString()}`);
         this.connected = false;
         this.handshakeComplete = false;
+        this.failAllPending(new Error(`Connection closed: ${code}`));
         this.emit('disconnected', code, reason.toString());
+        this.scheduleReconnect();
       });
     });
   }
@@ -178,43 +199,50 @@ export class ClawdbotProtocolClient extends EventEmitter {
   /**
    * Probe all known methods
    */
-  async probeAllMethods(): Promise<Map<string, MethodResult>> {
+  async probeAllMethods(options?: { concurrency?: number; delayMs?: number }): Promise<Map<string, MethodResult>> {
     const results = new Map<string, MethodResult>();
+    const concurrency = Math.max(1, Math.min(options?.concurrency ?? 1, ALL_METHODS.length));
+    const delayMs = options?.delayMs ?? (concurrency === 1 ? 100 : 0);
+    this.probeLimiter = new SimpleLimiter(concurrency);
 
-    this.log(`Probing ${ALL_METHODS.length} methods...`);
+    this.log(`Probing ${ALL_METHODS.length} methods with concurrency ${concurrency}...`);
 
-    for (const method of ALL_METHODS) {
-      const startTime = Date.now();
-      
-      try {
-        const response = await this.request(method);
-        const duration = Date.now() - startTime;
+    await Promise.all(
+      ALL_METHODS.map(method =>
+        this.probeLimiter.run(async () => {
+          const startTime = Date.now();
+          try {
+            const response = await this.request(method);
+            const duration = Date.now() - startTime;
 
-        results.set(method, {
-          method,
-          success: true,
-          response,
-          duration_ms: duration
-        });
+            results.set(method, {
+              method,
+              success: true,
+              response,
+              duration_ms: duration
+            });
 
-        this.log(`✓ ${method} (${duration}ms)`);
-      } catch (error) {
-        const duration = Date.now() - startTime;
-        const errorMsg = error instanceof Error ? error.message : String(error);
+            this.log(`✓ ${method} (${duration}ms)`);
+          } catch (error) {
+            const duration = Date.now() - startTime;
+            const errorMsg = error instanceof Error ? error.message : String(error);
 
-        results.set(method, {
-          method,
-          success: false,
-          error: errorMsg,
-          duration_ms: duration
-        });
+            results.set(method, {
+              method,
+              success: false,
+              error: errorMsg,
+              duration_ms: duration
+            });
 
-        this.log(`✗ ${method} - ${errorMsg} (${duration}ms)`);
-      }
+            this.log(`✗ ${method} - ${errorMsg} (${duration}ms)`);
+          }
 
-      // Small delay between requests to avoid overwhelming the server
-      await new Promise(resolve => setTimeout(resolve, 100));
-    }
+          if (delayMs) {
+            await new Promise(resolve => setTimeout(resolve, delayMs));
+          }
+        })
+      )
+    );
 
     return results;
   }
@@ -253,13 +281,8 @@ export class ClawdbotProtocolClient extends EventEmitter {
     }
     this.connected = false;
     this.handshakeComplete = false;
-    
-    // Reject all pending requests
-    for (const [id, pending] of this.pendingRequests) {
-      clearTimeout(pending.timeout);
-      pending.reject(new Error('Client disconnected'));
-    }
-    this.pendingRequests.clear();
+
+    this.failAllPending(new Error('Client disconnected'));
   }
 
   /**
@@ -267,18 +290,19 @@ export class ClawdbotProtocolClient extends EventEmitter {
    */
   private handleMessage(data: WebSocket.Data): void {
     try {
-      const message = JSON.parse(data.toString());
+      const raw = typeof data === 'string' ? data : data.toString();
+      const message = validateFrame(raw, this.options.maxFrameBytes);
       this.emit('message', message);
 
       // Handle events
-      if (message.event) {
-        this.handleEvent(message);
+      if ('event' in message) {
+        this.handleEvent(message as ServerEvent);
         return;
       }
 
       // Handle method responses
-      if (message.id) {
-        this.handleResponse(message);
+      if ('id' in message) {
+        this.handleResponse(message as MethodResponse);
         return;
       }
 
@@ -358,6 +382,36 @@ export class ClawdbotProtocolClient extends EventEmitter {
     if (this.options.debug) {
       console.log(`[ClawdbotClient] ${message}`);
     }
+  }
+
+  /**
+   * Reject and clear all pending requests
+   */
+  private failAllPending(error: Error): void {
+    for (const [, pending] of this.pendingRequests) {
+      clearTimeout(pending.timeout);
+      pending.reject(error);
+    }
+    this.pendingRequests.clear();
+  }
+
+  /**
+   * Schedule a reconnect attempt with simple backoff
+   */
+  private scheduleReconnect(): void {
+    if (!this.options.reconnect || this.reconnectAttemptsRemaining <= 0) {
+      return;
+    }
+
+    const delay = this.options.reconnect.delayMs || 1000;
+    this.reconnectAttemptsRemaining -= 1;
+
+    setTimeout(() => {
+      this.log(`Attempting reconnect (${this.reconnectAttemptsRemaining} remaining)...`);
+      this.connect(this.host, this.port).catch(() => {
+        this.scheduleReconnect();
+      });
+    }, delay);
   }
 
   /**

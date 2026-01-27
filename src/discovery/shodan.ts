@@ -1,10 +1,13 @@
 import { ShodanHost, BannerInfo } from './types';
+import { SimpleLimiter } from '../utils/limiter';
+import { retryWithBackoff } from '../utils/retry';
 
 const HONEYPOT_IPS = ['178.62.226.116'];
 
 export class ShodanClient {
   private apiKey: string;
   private client: any;
+  private limiter = new SimpleLimiter(1);
 
   constructor(apiKey: string) {
     if (!apiKey || apiKey.trim() === '') {
@@ -68,13 +71,15 @@ export class ShodanClient {
     }
 
     const query = this.buildSearchQuery();
-    
-    try {
-      const result = await this.client.search(query, { limit });
+    const executeSearch = async (q: string) => {
+      const result = await this.client.search(q, { limit });
       const hosts: ShodanHost[] = result.matches || [];
       return this.filterHoneypot(hosts);
+    };
+
+    try {
+      return await this.limiter.run(() => retryWithBackoff(() => executeSearch(query), 2, 200, 1000));
     } catch (error: any) {
-      // Try secondary queries if primary fails
       const secondaryQueries = [
         'port:18789 "Clawdbot"',
         'port:18789 websocket'
@@ -82,9 +87,7 @@ export class ShodanClient {
 
       for (const secondaryQuery of secondaryQueries) {
         try {
-          const result = await this.client.search(secondaryQuery, { limit });
-          const hosts: ShodanHost[] = result.matches || [];
-          return this.filterHoneypot(hosts);
+          return await this.limiter.run(() => retryWithBackoff(() => executeSearch(secondaryQuery), 1, 200, 500));
         } catch (secondaryError) {
           // Continue to next query
         }
@@ -103,8 +106,7 @@ export class ShodanClient {
     }
 
     try {
-      const result = await this.client.host(ip);
-      return result;
+      return await this.limiter.run(() => retryWithBackoff(() => this.client.host(ip), 2, 200, 1000));
     } catch (error: any) {
       throw new Error(`Failed to get host details for ${ip}: ${error.message}`);
     }

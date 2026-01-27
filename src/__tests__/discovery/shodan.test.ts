@@ -1,5 +1,6 @@
 import { ShodanClient } from '../../discovery/shodan';
 import { ShodanHost } from '../../discovery/types';
+import { jest } from '@jest/globals';
 
 describe('ShodanClient', () => {
   describe('constructor', () => {
@@ -74,6 +75,75 @@ describe('ShodanClient', () => {
 
       expect(filtered).toHaveLength(2);
       expect(filtered.find(h => h.ip_str === '178.62.226.116')).toBeUndefined();
+    });
+  });
+
+  describe('rate limiting and retries', () => {
+    beforeEach(() => {
+      jest.resetModules();
+    });
+
+    test('retries Shodan search with backoff on failure', async () => {
+      jest.useFakeTimers();
+      const searchMock = jest.fn() as unknown as jest.MockedFunction<(query?: string, opts?: any) => Promise<any>>;
+      searchMock.mockRejectedValueOnce(new Error('network'));
+      searchMock.mockResolvedValue({ matches: [] });
+
+      jest.doMock('shodan-client', () => {
+        return function MockShodanClient() {
+          return { search: searchMock } as any;
+        };
+      });
+
+      const { ShodanClient: MockedShodanClient } = await import('../../discovery/shodan');
+      const client = new MockedShodanClient('test-key');
+
+      const promise = client.searchClawdbotInstances(5);
+
+      await jest.runAllTimersAsync();
+      const result = await promise;
+
+      expect(result).toEqual([]);
+      expect(searchMock).toHaveBeenCalledTimes(2);
+
+      jest.useRealTimers();
+    });
+
+    test('limits concurrent Shodan searches to one at a time', async () => {
+      jest.useFakeTimers();
+      let active = 0;
+      let maxActive = 0;
+
+      const searchMock = jest.fn(() => {
+        active++;
+        maxActive = Math.max(maxActive, active);
+        return new Promise(resolve => {
+          setTimeout(() => {
+            active--;
+            resolve({ matches: [] });
+          }, 10);
+        });
+      }) as unknown as jest.MockedFunction<(query?: string, opts?: any) => Promise<any>>;
+
+      jest.doMock('shodan-client', () => {
+        return function MockShodanClient() {
+          return { search: searchMock } as any;
+        };
+      });
+
+      const { ShodanClient: MockedShodanClient } = await import('../../discovery/shodan');
+      const client = new MockedShodanClient('test-key');
+
+      const p1 = client.searchClawdbotInstances(2);
+      const p2 = client.searchClawdbotInstances(2);
+
+      await jest.runAllTimersAsync();
+      await Promise.all([p1, p2]);
+
+      expect(maxActive).toBe(1);
+      expect(searchMock).toHaveBeenCalledTimes(2);
+
+      jest.useRealTimers();
     });
   });
 });

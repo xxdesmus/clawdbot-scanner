@@ -6,7 +6,7 @@ A comprehensive TypeScript-based scanner for probing, fingerprinting, and analyz
 
 This scanner was designed to discover, probe, and analyze Clawdbot Gateway services across the internet to detect honeypots with high accuracy. It uses protocol-level fingerprinting, behavioral analysis, and comparative validation to identify deviations from legitimate Clawdbot instances.
 
-**Current Status:** ✅ Fully functional with 62.5% method coverage and 74% honeypot detection accuracy
+**Current Status:** ✅ Fully functional with 62.5% method coverage and 74% honeypot detection accuracy + enhanced security, reliability, and resilience features
 
 ## Features
 
@@ -18,12 +18,17 @@ This scanner was designed to discover, probe, and analyze Clawdbot Gateway servi
 - ✅ Event capture (tick, presence, health, state changes)
 - ✅ Timeout and error handling
 - ✅ Request/response correlation with ID tracking
+- ✅ Input validation with size limits and strict schema validation
+- ✅ Automatic reconnect with backoff strategy
+- ✅ Concurrent method probing with configurable limits
 
 ### Discovery System
 - ✅ Shodan API integration for internet-wide scanning
 - ✅ mDNS service discovery for local networks
 - ✅ Target management and filtering
 - ✅ Batch scanning capabilities
+- ✅ Rate limiting and automatic retry with backoff
+- ✅ Input validation for API keys and configuration
 
 ### Analysis Engine
 - ✅ Multi-dimensional fingerprinting (8 feature categories)
@@ -37,6 +42,8 @@ This scanner was designed to discover, probe, and analyze Clawdbot Gateway servi
 - ✅ HTML dashboards (light & dark themes)
 - ✅ Multi-format exports (JSON, Markdown, CSV)
 - ✅ Statistical analysis and trending
+- ✅ Automatic retry for database writes
+- ✅ Graceful shutdown handling
 - ✅ 182 passing tests
 
 ## Architecture
@@ -54,7 +61,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for detailed architecture documentation
 
 ```bash
 # Clone repository
-git clone https://github.com/<your-username>/clawdbot-scanner.git
+git clone https://github.com/xxdesmus/clawdbot-scanner.git
 cd clawdbot-scanner
 
 # Install dependencies

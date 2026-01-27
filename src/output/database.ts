@@ -97,17 +97,29 @@ export class ScanDatabase {
       VALUES (?, ?, ?, ?, ?, ?, ?)
     `);
 
-    const result = stmt.run(
-      input.host,
-      input.port,
-      JSON.stringify(input.fingerprint),
-      JSON.stringify(input.comparison),
-      input.isHoneypot ? 1 : 0,
-      input.confidence,
-      input.scanDurationMs
-    );
+    let lastError: unknown;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const result = stmt.run(
+          input.host,
+          input.port,
+          JSON.stringify(input.fingerprint),
+          JSON.stringify(input.comparison),
+          input.isHoneypot ? 1 : 0,
+          input.confidence,
+          input.scanDurationMs
+        );
 
-    return result.lastInsertRowid as number;
+        return result.lastInsertRowid as number;
+      } catch (error) {
+        lastError = error;
+        if (attempt === 2) {
+          throw error;
+        }
+      }
+    }
+
+    throw lastError instanceof Error ? lastError : new Error('Failed to save scan');
   }
 
   /**
@@ -242,6 +254,20 @@ export class ScanDatabase {
    */
   close(): void {
     this.db.close();
+  }
+
+  registerShutdownHook(): void {
+    const handler = () => {
+      try {
+        this.close();
+      } catch (error) {
+        // Best-effort close; swallow errors during shutdown
+      }
+    };
+
+    process.once('SIGINT', handler);
+    process.once('SIGTERM', handler);
+    process.once('exit', handler);
   }
 
   /**
