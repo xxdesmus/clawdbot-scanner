@@ -1,0 +1,38 @@
+{
+  "name": "clawdbot-scanner",
+  "version": "1.0.0",
+  "description": "WebSocket client for probing Clawdbot Gateway instances",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc && node dist/index.js",
+    "analyze": "tsc && node dist/cli-analyze.js",
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [
+    "clawdbot",
+    "websocket",
+    "scanner"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "better-sqlite3": "^12.6.2",
+    "dotenv": "^17.2.3",
+    "shodan-client": "^3.2.0",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.15.10",
+    "@swc/jest": "^0.2.39",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.11.0",
+    "@types/ws": "^8.5.10",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.3.3"
+  }
+}

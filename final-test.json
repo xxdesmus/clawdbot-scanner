@@ -1,0 +1,191 @@
+{
+  "target": {
+    "host": "178.62.226.116",
+    "port": 18789
+  },
+  "timestamp": "2026-01-26T23:51:20.068Z",
+  "connection": {
+    "success": true,
+    "error": null
+  },
+  "handshake": {
+    "success": true,
+    "response": {
+      "success": true
+    },
+    "error": null
+  },
+  "methods": {
+    "health": {
+      "success": false,
+      "duration_ms": 168,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "status": {
+      "success": false,
+      "duration_ms": 169,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "channels.status": {
+      "success": false,
+      "duration_ms": 168,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "sessions.list": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "models.list": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "config.get": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "system-presence": {
+      "success": false,
+      "duration_ms": 169,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "agents.list": {
+      "success": false,
+      "duration_ms": 168,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "skills.status": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "usage.status": {
+      "success": false,
+      "duration_ms": 168,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "usage.cost": {
+      "success": false,
+      "duration_ms": 176,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "logs.tail": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "node.list": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "sessions.preview": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "sessions.delete": {
+      "success": false,
+      "duration_ms": 166,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "sessions.patch": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "sessions.reset": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "agent": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "send": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "chat.history": {
+      "success": false,
+      "duration_ms": 168,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "chat.abort": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "node.describe": {
+      "success": false,
+      "duration_ms": 168,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "node.invoke": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "node.pair.list": {
+      "success": false,
+      "duration_ms": 166,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "node.rename": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "device.pair.list": {
+      "success": false,
+      "duration_ms": 168,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "cron.list": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "cron.status": {
+      "success": false,
+      "duration_ms": 166,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "skills.bins": {
+      "success": false,
+      "duration_ms": 168,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "config.schema": {
+      "success": false,
+      "duration_ms": 168,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "last-heartbeat": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    },
+    "wake": {
+      "success": false,
+      "duration_ms": 167,
+      "error": "Invalid frame type (code: 400)"
+    }
+  },
+  "events": [
+    {
+      "type": "event",
+      "event": "connect.challenge",
+      "payload": {
+        "nonce": "c96f2acf10e774478582d789197c41628bc48ab6da680fc1b94f9e26937641b7",
+        "ts": 1769471480344
+      },
+      "seq": 329
+    }
+  ]
+}

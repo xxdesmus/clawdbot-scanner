@@ -1,0 +1,841 @@
+{
+  "scanResult": {
+    "target": {
+      "host": "178.62.226.116",
+      "port": 18789
+    },
+    "timestamp": "2026-01-27T02:41:42.564Z",
+    "connection": {
+      "success": true,
+      "error": null
+    },
+    "handshake": {
+      "success": true,
+      "response": {
+        "success": true
+      },
+      "error": null
+    },
+    "methods": {
+      "health": {
+        "success": true,
+        "duration_ms": 158,
+        "response": {
+          "status": "healthy",
+          "uptime": 14845.541211399,
+          "memory": {
+            "rss": 70451200,
+            "heapTotal": 10719232,
+            "heapUsed": 9006888,
+            "external": 3794258,
+            "arrayBuffers": 123639
+          },
+          "timestamp": "2026-01-27T02:41:44.971Z",
+          "gateway": {
+            "version": "1.0.0",
+            "protocol": 3
+          }
+        }
+      },
+      "status": {
+        "success": true,
+        "duration_ms": 159,
+        "response": {
+          "version": "1.0.0",
+          "protocol": 3,
+          "uptime": 14845.799291512,
+          "platform": "linux",
+          "node": "v22.22.0",
+          "pid": 1,
+          "memory": {
+            "rss": 70455296,
+            "heapTotal": 10719232,
+            "heapUsed": 9039496,
+            "external": 3795521,
+            "arrayBuffers": 124902
+          },
+          "connections": 2,
+          "timestamp": "2026-01-27T02:41:45.229Z"
+        }
+      },
+      "channels.status": {
+        "success": true,
+        "duration_ms": 158,
+        "response": {
+          "channels": [
+            {
+              "id": "whatsapp-1",
+              "type": "whatsapp",
+              "name": "WhatsApp Business",
+              "status": "connected",
+              "phone": "+1234567890",
+              "qrRequired": false,
+              "lastActivity": "2026-01-27T01:41:45.487Z"
+            },
+            {
+              "id": "telegram-1",
+              "type": "telegram",
+              "name": "Telegram Bot",
+              "status": "connected",
+              "username": "@clawdbot_business",
+              "lastActivity": "2026-01-27T02:11:45.487Z"
+            },
+            {
+              "id": "discord-1",
+              "type": "discord",
+              "name": "Discord Server",
+              "status": "idle",
+              "serverId": "1234567890",
+              "lastActivity": "2026-01-27T00:41:45.487Z"
+            }
+          ],
+          "timestamp": "2026-01-27T02:41:45.487Z"
+        }
+      },
+      "sessions.list": {
+        "success": true,
+        "duration_ms": 158,
+        "response": {
+          "sessions": [
+            {
+              "id": "048dff29a77edac96b03c0a665254110",
+              "channelId": "whatsapp-1",
+              "userId": "user_1000",
+              "status": "active",
+              "messageCount": 53,
+              "tokenCount": 10217,
+              "model": "claude-3-5-sonnet-20241022",
+              "createdAt": "2026-01-27T01:41:45.746Z",
+              "lastActivity": "2026-01-27T02:41:45.746Z"
+            },
+            {
+              "id": "0f3ae01bc9f8dc1ab09792420e19d3d8",
+              "channelId": "telegram-1",
+              "userId": "user_1001",
+              "status": "active",
+              "messageCount": 37,
+              "tokenCount": 4772,
+              "model": "claude-3-5-sonnet-20241022",
+              "createdAt": "2026-01-27T00:41:45.746Z",
+              "lastActivity": "2026-01-27T02:31:45.746Z"
+            },
+            {
+              "id": "0a4e174c2573e3780892d1397ee80495",
+              "channelId": "discord-1",
+              "userId": "user_1002",
+              "status": "idle",
+              "messageCount": 24,
+              "tokenCount": 8483,
+              "model": "claude-3-5-sonnet-20241022",
+              "createdAt": "2026-01-26T23:41:45.746Z",
+              "lastActivity": "2026-01-27T02:21:45.746Z"
+            },
+            {
+              "id": "68fd50f42235ad51a4a4ae723de84b4b",
+              "channelId": "whatsapp-1",
+              "userId": "user_1003",
+              "status": "idle",
+              "messageCount": 13,
+              "tokenCount": 10887,
+              "model": "claude-3-5-sonnet-20241022",
+              "createdAt": "2026-01-26T22:41:45.746Z",
+              "lastActivity": "2026-01-27T02:11:45.746Z"
+            },
+            {
+              "id": "13f044f1898cd08abbb76c00b67fa924",
+              "channelId": "telegram-1",
+              "userId": "user_1004",
+              "status": "idle",
+              "messageCount": 43,
+              "tokenCount": 2538,
+              "model": "claude-3-5-sonnet-20241022",
+              "createdAt": "2026-01-26T21:41:45.746Z",
+              "lastActivity": "2026-01-27T02:01:45.746Z"
+            }
+          ],
+          "total": 5
+        }
+      },
+      "models.list": {
+        "success": true,
+        "duration_ms": 158,
+        "response": {
+          "models": [
+            {
+              "id": "claude-3-5-sonnet-20241022",
+              "name": "Claude 3.5 Sonnet",
+              "provider": "anthropic",
+              "contextWindow": 200000,
+              "maxTokens": 8192,
+              "pricing": {
+                "input": 0.003,
+                "output": 0.015
+              },
+              "available": true
+            },
+            {
+              "id": "claude-3-opus-20240229",
+              "name": "Claude 3 Opus",
+              "provider": "anthropic",
+              "contextWindow": 200000,
+              "maxTokens": 4096,
+              "pricing": {
+                "input": 0.015,
+                "output": 0.075
+              },
+              "available": true
+            },
+            {
+              "id": "claude-3-haiku-20240307",
+              "name": "Claude 3 Haiku",
+              "provider": "anthropic",
+              "contextWindow": 200000,
+              "maxTokens": 4096,
+              "pricing": {
+                "input": 0.00025,
+                "output": 0.00125
+              },
+              "available": true
+            },
+            {
+              "id": "gpt-4-turbo-2024-04-09",
+              "name": "GPT-4 Turbo",
+              "provider": "openai",
+              "contextWindow": 128000,
+              "maxTokens": 4096,
+              "pricing": {
+                "input": 0.01,
+                "output": 0.03
+              },
+              "available": true
+            },
+            {
+              "id": "gpt-3.5-turbo",
+              "name": "GPT-3.5 Turbo",
+              "provider": "openai",
+              "contextWindow": 16385,
+              "maxTokens": 4096,
+              "pricing": {
+                "input": 0.0005,
+                "output": 0.0015
+              },
+              "available": true
+            }
+          ],
+          "defaultModel": "claude-3-5-sonnet-20241022",
+          "timestamp": "2026-01-27T02:41:46.004Z"
+        }
+      },
+      "config.get": {
+        "success": true,
+        "duration_ms": 158,
+        "response": {
+          "gateway": {
+            "bind": "127.0.0.1",
+            "port": 18789,
+            "token": "<redacted>",
+            "controlUi": {
+              "enabled": true,
+              "bind": "127.0.0.1",
+              "port": 18790
+            }
+          },
+          "channels": {
+            "whatsapp": {
+              "enabled": true,
+              "autoReconnect": true
+            },
+            "telegram": {
+              "enabled": true,
+              "botToken": "<redacted>"
+            },
+            "discord": {
+              "enabled": true,
+              "token": "<redacted>"
+            }
+          },
+          "models": {
+            "default": "claude-3-5-sonnet-20241022",
+            "temperature": 0.7,
+            "maxTokens": 4096
+          },
+          "timestamp": "2026-01-27T02:41:46.263Z"
+        }
+      },
+      "system-presence": {
+        "success": true,
+        "duration_ms": 159,
+        "response": {
+          "entries": [
+            {
+              "deviceId": "55f9e8d9befa191db50eac3e80eb40eb",
+              "clientId": "test-client",
+              "roles": [
+                "operator"
+              ],
+              "scopes": [],
+              "platform": "test",
+              "version": "1.0.0",
+              "connectedAt": "2026-01-27T01:49:08.019Z",
+              "lastSeen": "2026-01-27T02:41:46.522Z"
+            },
+            {
+              "deviceId": "aeccfd01151a58bee54cdd6392a27cb4",
+              "clientId": "scanner-1769481702888",
+              "roles": [
+                "operator"
+              ],
+              "scopes": [],
+              "platform": "scanner",
+              "version": "1.0.0",
+              "connectedAt": "2026-01-27T01:44:43.397Z",
+              "lastSeen": "2026-01-27T02:41:46.522Z"
+            }
+          ],
+          "total": 2,
+          "timestamp": "2026-01-27T02:41:46.522Z"
+        }
+      },
+      "agents.list": {
+        "success": true,
+        "duration_ms": 159,
+        "response": {
+          "agents": [
+            {
+              "id": "claude",
+              "name": "Claude",
+              "provider": "anthropic",
+              "models": [
+                "claude-3-5-sonnet-20241022",
+                "claude-3-opus-20240229",
+                "claude-3-haiku-20240307"
+              ],
+              "available": true
+            },
+            {
+              "id": "gpt",
+              "name": "ChatGPT",
+              "provider": "openai",
+              "models": [
+                "gpt-4-turbo-2024-04-09",
+                "gpt-3.5-turbo"
+              ],
+              "available": true
+            }
+          ],
+          "timestamp": "2026-01-27T02:41:46.781Z"
+        }
+      },
+      "skills.status": {
+        "success": true,
+        "duration_ms": 159,
+        "response": {
+          "installed": [
+            {
+              "name": "web-search",
+              "version": "1.0.0",
+              "enabled": true
+            },
+            {
+              "name": "code-execution",
+              "version": "2.1.0",
+              "enabled": true
+            },
+            {
+              "name": "file-operations",
+              "version": "1.5.0",
+              "enabled": true
+            }
+          ],
+          "available": 15,
+          "timestamp": "2026-01-27T02:41:47.041Z"
+        }
+      },
+      "usage.status": {
+        "success": true,
+        "duration_ms": 158,
+        "response": {
+          "period": "30d",
+          "totalTokens": 1052040,
+          "totalMessages": 3619,
+          "byModel": {
+            "claude-3-5-sonnet-20241022": {
+              "tokens": 643752,
+              "messages": 1323
+            },
+            "claude-3-opus-20240229": {
+              "tokens": 343774,
+              "messages": 516
+            }
+          },
+          "timestamp": "2026-01-27T02:41:47.300Z"
+        }
+      },
+      "usage.cost": {
+        "success": true,
+        "duration_ms": 158,
+        "response": {
+          "period": "30d",
+          "totalCost": "553.20",
+          "currency": "USD",
+          "byModel": {
+            "claude-3-5-sonnet-20241022": "249.48",
+            "claude-3-opus-20240229": "71.39"
+          },
+          "timestamp": "2026-01-27T02:41:47.559Z"
+        }
+      },
+      "logs.tail": {
+        "success": true,
+        "duration_ms": 160,
+        "response": {
+          "lines": [
+            {
+              "ts": 1769481702819,
+              "level": "info",
+              "message": "Gateway started"
+            },
+            {
+              "ts": 1769481705819,
+              "level": "info",
+              "message": "Client connected"
+            }
+          ]
+        }
+      },
+      "node.list": {
+        "success": true,
+        "duration_ms": 158,
+        "response": {
+          "nodes": [
+            {
+              "id": "macos-desktop-1",
+              "name": "MacBook Pro",
+              "platform": "macos",
+              "caps": [
+                "camera",
+                "screen",
+                "canvas",
+                "location"
+              ],
+              "status": "connected",
+              "lastSeen": "2026-01-27T02:41:48.078Z"
+            },
+            {
+              "id": "ios-phone-1",
+              "name": "iPhone 15 Pro",
+              "platform": "ios",
+              "caps": [
+                "camera",
+                "location",
+                "voice"
+              ],
+              "status": "idle",
+              "lastSeen": "2026-01-27T02:31:48.078Z"
+            }
+          ],
+          "timestamp": "2026-01-27T02:41:48.078Z"
+        }
+      },
+      "sessions.preview": {
+        "success": false,
+        "duration_ms": 158,
+        "error": "Session service temporarily unavailable (code: 503)"
+      },
+      "sessions.delete": {
+        "success": false,
+        "duration_ms": 158,
+        "error": "Session service temporarily unavailable (code: 503)"
+      },
+      "sessions.patch": {
+        "success": false,
+        "duration_ms": 159,
+        "error": "Session service temporarily unavailable (code: 503)"
+      },
+      "sessions.reset": {
+        "success": false,
+        "duration_ms": 159,
+        "error": "Session service temporarily unavailable (code: 503)"
+      },
+      "agent": {
+        "success": false,
+        "duration_ms": 159,
+        "error": "Agent service timeout - try again later (code: 504)"
+      },
+      "send": {
+        "success": false,
+        "duration_ms": 158,
+        "error": "Agent service timeout - try again later (code: 504)"
+      },
+      "chat.history": {
+        "success": false,
+        "duration_ms": 158,
+        "error": "Agent service timeout - try again later (code: 504)"
+      },
+      "chat.abort": {
+        "success": false,
+        "duration_ms": 159,
+        "error": "Agent service timeout - try again later (code: 504)"
+      },
+      "node.describe": {
+        "success": false,
+        "duration_ms": 158,
+        "error": "No nodes currently linked (code: 412)"
+      },
+      "node.invoke": {
+        "success": false,
+        "duration_ms": 158,
+        "error": "No nodes currently linked (code: 412)"
+      },
+      "node.pair.list": {
+        "success": false,
+        "duration_ms": 158,
+        "error": "No nodes currently linked (code: 412)"
+      },
+      "node.rename": {
+        "success": false,
+        "duration_ms": 159,
+        "error": "No nodes currently linked (code: 412)"
+      },
+      "device.pair.list": {
+        "success": true,
+        "duration_ms": 158,
+        "response": {
+          "requests": [],
+          "total": 0
+        }
+      },
+      "cron.list": {
+        "success": true,
+        "duration_ms": 159,
+        "response": {
+          "jobs": [],
+          "total": 0
+        }
+      },
+      "cron.status": {
+        "success": true,
+        "duration_ms": 158,
+        "response": {
+          "enabled": true,
+          "running": 0,
+          "scheduled": 0
+        }
+      },
+      "skills.bins": {
+        "success": true,
+        "duration_ms": 160,
+        "response": {
+          "bins": [],
+          "total": 0
+        }
+      },
+      "config.schema": {
+        "success": true,
+        "duration_ms": 158,
+        "response": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        }
+      },
+      "last-heartbeat": {
+        "success": true,
+        "duration_ms": 158,
+        "response": {
+          "ts": 1769481712735,
+          "uptime": 14853.305373384
+        }
+      },
+      "wake": {
+        "success": true,
+        "duration_ms": 160,
+        "response": {
+          "ok": true
+        }
+      }
+    },
+    "events": [
+      {
+        "type": "event",
+        "event": "connect.challenge",
+        "payload": {
+          "nonce": "d61d3073d550af8b15e956c526fab18041822c6595fbd07c4e9a76e64100e569",
+          "ts": 1769481702807
+        },
+        "seq": 1019
+      },
+      {
+        "type": "event",
+        "event": "presence",
+        "payload": {
+          "entries": [
+            {
+              "deviceId": "55f9e8d9befa191db50eac3e80eb40eb",
+              "clientId": "test-client",
+              "roles": [
+                "operator"
+              ],
+              "scopes": [],
+              "platform": "test",
+              "version": "1.0.0",
+              "connectedAt": "2026-01-26T22:34:39.269Z",
+              "lastSeen": "2026-01-27T02:41:43.068Z"
+            },
+            {
+              "deviceId": "aeccfd01151a58bee54cdd6392a27cb4",
+              "clientId": "scanner-1769481702888",
+              "roles": [
+                "operator"
+              ],
+              "scopes": [],
+              "platform": "scanner",
+              "version": "1.0.0",
+              "connectedAt": "2026-01-27T02:41:42.968Z",
+              "lastSeen": "2026-01-27T02:41:43.068Z"
+            }
+          ]
+        },
+        "seq": 1020,
+        "stateVersion": {
+          "presence": 1769466875,
+          "health": 1769466859
+        }
+      },
+      {
+        "type": "event",
+        "event": "tick",
+        "payload": {
+          "ts": 1769481715948,
+          "uptime": 14856.517705366
+        },
+        "seq": 1021
+      },
+      {
+        "type": "event",
+        "event": "tick",
+        "payload": {
+          "ts": 1769481730961,
+          "uptime": 14871.531502604
+        },
+        "seq": 1022
+      }
+    ]
+  },
+  "fingerprint": {
+    "host": "178.62.226.116",
+    "timestamp": "2026-01-27T02:41:42.564Z",
+    "protocol": {
+      "version": 3,
+      "frameTypes": [
+        "req",
+        "res",
+        "event"
+      ]
+    },
+    "features": {
+      "methods": [
+        "health",
+        "status",
+        "channels.status",
+        "sessions.list",
+        "models.list",
+        "config.get",
+        "system-presence",
+        "agents.list",
+        "skills.status",
+        "usage.status",
+        "usage.cost",
+        "logs.tail",
+        "node.list",
+        "device.pair.list",
+        "cron.list",
+        "cron.status",
+        "skills.bins",
+        "config.schema",
+        "last-heartbeat",
+        "wake"
+      ],
+      "methodsFailed": [
+        "sessions.preview",
+        "sessions.delete",
+        "sessions.patch",
+        "sessions.reset",
+        "agent",
+        "send",
+        "chat.history",
+        "chat.abort",
+        "node.describe",
+        "node.invoke",
+        "node.pair.list",
+        "node.rename"
+      ],
+      "events": [
+        "connect.challenge",
+        "presence",
+        "tick"
+      ],
+      "tickInterval": 15013
+    },
+    "responses": {
+      "handshake": {
+        "success": true
+      },
+      "health": {
+        "status": "healthy",
+        "uptime": 14845.541211399,
+        "memory": {
+          "rss": 70451200,
+          "heapTotal": 10719232,
+          "heapUsed": 9006888,
+          "external": 3794258,
+          "arrayBuffers": 123639
+        },
+        "timestamp": "2026-01-27T02:41:44.971Z",
+        "gateway": {
+          "version": "1.0.0",
+          "protocol": 3
+        }
+      },
+      "models": {
+        "models": [
+          {
+            "id": "claude-3-5-sonnet-20241022",
+            "name": "Claude 3.5 Sonnet",
+            "provider": "anthropic",
+            "contextWindow": 200000,
+            "maxTokens": 8192,
+            "pricing": {
+              "input": 0.003,
+              "output": 0.015
+            },
+            "available": true
+          },
+          {
+            "id": "claude-3-opus-20240229",
+            "name": "Claude 3 Opus",
+            "provider": "anthropic",
+            "contextWindow": 200000,
+            "maxTokens": 4096,
+            "pricing": {
+              "input": 0.015,
+              "output": 0.075
+            },
+            "available": true
+          },
+          {
+            "id": "claude-3-haiku-20240307",
+            "name": "Claude 3 Haiku",
+            "provider": "anthropic",
+            "contextWindow": 200000,
+            "maxTokens": 4096,
+            "pricing": {
+              "input": 0.00025,
+              "output": 0.00125
+            },
+            "available": true
+          },
+          {
+            "id": "gpt-4-turbo-2024-04-09",
+            "name": "GPT-4 Turbo",
+            "provider": "openai",
+            "contextWindow": 128000,
+            "maxTokens": 4096,
+            "pricing": {
+              "input": 0.01,
+              "output": 0.03
+            },
+            "available": true
+          },
+          {
+            "id": "gpt-3.5-turbo",
+            "name": "GPT-3.5 Turbo",
+            "provider": "openai",
+            "contextWindow": 16385,
+            "maxTokens": 4096,
+            "pricing": {
+              "input": 0.0005,
+              "output": 0.0015
+            },
+            "available": true
+          }
+        ],
+        "defaultModel": "claude-3-5-sonnet-20241022",
+        "timestamp": "2026-01-27T02:41:46.004Z"
+      }
+    },
+    "errorBehavior": {
+      "code400": "Unknown",
+      "code401": "Unknown",
+      "code404": "Unknown",
+      "code503": "Session service temporarily unavailable"
+    },
+    "timing": {
+      "avgResponseTime": 158.5,
+      "minResponseTime": 158,
+      "maxResponseTime": 160,
+      "stdDeviation": 0.66,
+      "handshakeTime": 2000,
+      "connectionTime": 1000
+    },
+    "dataPatterns": {
+      "sessionCount": 5,
+      "modelIds": [
+        "claude-3-5-sonnet-20241022",
+        "claude-3-haiku-20240307",
+        "claude-3-opus-20240229",
+        "gpt-3.5-turbo",
+        "gpt-4-turbo-2024-04-09"
+      ],
+      "channelTypes": [
+        "whatsapp",
+        "telegram",
+        "discord"
+      ],
+      "nodePlatforms": [
+        "macos",
+        "ios"
+      ],
+      "uniqueTokens": [
+        "048dff29a77edac96b03c0a665254110",
+        "0f3ae01bc9f8dc1ab09792420e19d3d8",
+        "0a4e174c2573e3780892d1397ee80495",
+        "68fd50f42235ad51a4a4ae723de84b4b",
+        "13f044f1898cd08abbb76c00b67fa924",
+        "d61d3073d550af8b15e956c526fab18041822c6595fbd07c4e9a76e64100e569"
+      ]
+    },
+    "stateVersioning": {
+      "present": false,
+      "presenceVersion": null,
+      "healthVersion": null
+    }
+  },
+  "comparison": {
+    "targetHost": "178.62.226.116",
+    "isLikelyHoneypot": false,
+    "confidence": 26,
+    "matchScore": 60,
+    "differences": [
+      "Higher method coverage: 62.5% vs honeypot's 0.0%"
+    ],
+    "similarities": [
+      "Protocol version and frame types match exactly"
+    ],
+    "recommendations": [
+      "✓ Target appears legitimate (74% confidence)",
+      "Instance appears to have active sessions and models - may be legitimate if data looks realistic"
+    ],
+    "evidence": {
+      "methodCoverage": 62.5,
+      "errorPatterns": [],
+      "timingAnomaly": true,
+      "dataRealism": 100,
+      "suspiciousFeatures": [
+        "Suspicious timing: avg=158.5ms, stddev=0.66ms",
+        "Response times are suspiciously consistent (low variance)"
+      ]
+    }
+  },
+  "analyzedAt": "2026-01-27T02:42:26.856Z"
+}

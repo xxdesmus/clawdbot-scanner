@@ -1,0 +1,52 @@
+[
+  {
+    "id": "shodan-203.0.113.10",
+    "ip": "203.0.113.10",
+    "port": 18789,
+    "source": "shodan",
+    "location": {
+      "country": "United States",
+      "city": "San Francisco"
+    },
+    "discovered": "2024-01-26T23:45:00.000Z",
+    "metadata": {
+      "version": "1.2.3",
+      "hostname": "gateway-us-west",
+      "service": "websocket",
+      "org": "Example Corp",
+      "isp": "Example ISP"
+    }
+  },
+  {
+    "id": "shodan-203.0.113.20",
+    "ip": "203.0.113.20",
+    "port": 18789,
+    "source": "shodan",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin"
+    },
+    "discovered": "2024-01-26T23:45:01.000Z",
+    "metadata": {
+      "version": "1.2.4",
+      "hostname": "gateway-eu-central",
+      "service": "websocket",
+      "org": "Example GmbH",
+      "isp": "Deutsche Telekom"
+    }
+  },
+  {
+    "id": "mdns-Home Gateway",
+    "ip": "gateway.local",
+    "port": 18789,
+    "source": "mdns",
+    "discovered": "2024-01-26T23:45:02.000Z",
+    "metadata": {
+      "serviceName": "Home Gateway",
+      "txtRecords": {
+        "version": "1.3.0",
+        "service": "websocket"
+      }
+    }
+  }
+]

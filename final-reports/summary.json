@@ -1,0 +1,23 @@
+{
+  "generated": "2026-01-27T01:37:12.577Z",
+  "totalScans": 1,
+  "honeypotCount": 1,
+  "uniqueHosts": 1,
+  "avgConfidence": 100,
+  "confidenceDistribution": {
+    "0-20": 0,
+    "21-40": 0,
+    "41-60": 0,
+    "61-80": 0,
+    "81-100": 1
+  },
+  "hostSummary": [
+    {
+      "host": "178.62.226.116",
+      "scanCount": 1,
+      "isHoneypot": true,
+      "avgConfidence": 100,
+      "latestScan": "2026-01-27T01:37:12.000Z"
+    }
+  ]
+}

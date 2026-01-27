@@ -1,0 +1,147 @@
+{
+  "generated": "2026-01-27T01:37:12.575Z",
+  "stats": {
+    "totalScans": 1,
+    "honeypotCount": 1,
+    "uniqueHosts": 1,
+    "avgConfidence": 100,
+    "latestScanDate": "2026-01-27 01:37:12",
+    "totalScanDurationMs": 4879
+  },
+  "scans": [
+    {
+      "id": 1,
+      "host": "178.62.226.116",
+      "port": 18789,
+      "timestamp": "2026-01-27T01:37:12.000Z",
+      "fingerprintJson": "{\"host\":\"178.62.226.116\",\"timestamp\":\"2026-01-26T23:48:00.321Z\",\"protocol\":{\"version\":3,\"frameTypes\":[\"req\",\"res\",\"event\"]},\"features\":{\"methods\":[],\"methodsFailed\":[\"health\",\"status\",\"channels.status\",\"sessions.list\",\"models.list\",\"config.get\",\"system-presence\",\"agents.list\",\"skills.status\",\"usage.status\",\"usage.cost\",\"logs.tail\",\"node.list\",\"sessions.preview\",\"sessions.delete\",\"sessions.patch\",\"sessions.reset\",\"agent\",\"send\",\"chat.history\",\"chat.abort\",\"node.describe\",\"node.invoke\",\"node.pair.list\",\"node.rename\",\"device.pair.list\",\"cron.list\",\"cron.status\",\"skills.bins\",\"config.schema\",\"last-heartbeat\",\"wake\"],\"events\":[\"connect.challenge\"],\"tickInterval\":null},\"responses\":{\"handshake\":{\"success\":true},\"health\":null,\"models\":null},\"errorBehavior\":{\"code400\":\"Invalid frame type\",\"code401\":\"Unknown\",\"code404\":\"Unknown\",\"code503\":\"Unknown\"},\"timing\":{\"avgResponseTime\":152.47,\"minResponseTime\":151,\"maxResponseTime\":163,\"stdDeviation\":2.37,\"handshakeTime\":2000,\"connectionTime\":1000},\"dataPatterns\":{\"sessionCount\":0,\"modelIds\":[],\"channelTypes\":[],\"nodePlatforms\":[],\"uniqueTokens\":[\"0da9a0c0ff85cd342405a926931aae12e89aa9576e45ef392b42d4b2b7221745\"]},\"stateVersioning\":{\"present\":false,\"presenceVersion\":null,\"healthVersion\":null}}",
+      "comparisonJson": "{\"targetHost\":\"178.62.226.116\",\"isLikelyHoneypot\":true,\"confidence\":100,\"matchScore\":90,\"differences\":[],\"similarities\":[\"Identical error messages: 400: \\\"Invalid frame type\\\"\",\"Protocol version and frame types match exactly\",\"Tick interval matches: nullms vs nullms\"],\"recommendations\":[\"⚠️  HIGH RISK: Target is likely a honeypot (100% confidence)\",\"DO NOT send sensitive data or credentials to this endpoint\",\"Monitor for any logging/tracking behavior\",\"Key indicators: Very low method coverage (<10%) - most methods return errors; Error messages match honeypot pattern (100% identical); Suspicious timing: avg=152.47ms, stddev=2.37ms\",\"No methods are functional - this may be a decoy or misconfigured instance\",\"No heartbeat/tick events - verify the instance is actually operational\"],\"evidence\":{\"methodCoverage\":0,\"errorPatterns\":[\"400: \\\"Invalid frame type\\\"\"],\"timingAnomaly\":true,\"dataRealism\":70,\"suspiciousFeatures\":[\"Very low method coverage (<10%) - most methods return errors\",\"Error messages match honeypot pattern (100% identical)\",\"Suspicious timing: avg=152.47ms, stddev=2.37ms\",\"Only receives connect.challenge event, no operational events\",\"Has tokens but no sessions (data inconsistency)\"]}}",
+      "isHoneypot": true,
+      "confidence": 100,
+      "scanDurationMs": 4879,
+      "fingerprint": {
+        "host": "178.62.226.116",
+        "timestamp": "2026-01-26T23:48:00.321Z",
+        "protocol": {
+          "version": 3,
+          "frameTypes": [
+            "req",
+            "res",
+            "event"
+          ]
+        },
+        "features": {
+          "methods": [],
+          "methodsFailed": [
+            "health",
+            "status",
+            "channels.status",
+            "sessions.list",
+            "models.list",
+            "config.get",
+            "system-presence",
+            "agents.list",
+            "skills.status",
+            "usage.status",
+            "usage.cost",
+            "logs.tail",
+            "node.list",
+            "sessions.preview",
+            "sessions.delete",
+            "sessions.patch",
+            "sessions.reset",
+            "agent",
+            "send",
+            "chat.history",
+            "chat.abort",
+            "node.describe",
+            "node.invoke",
+            "node.pair.list",
+            "node.rename",
+            "device.pair.list",
+            "cron.list",
+            "cron.status",
+            "skills.bins",
+            "config.schema",
+            "last-heartbeat",
+            "wake"
+          ],
+          "events": [
+            "connect.challenge"
+          ],
+          "tickInterval": null
+        },
+        "responses": {
+          "handshake": {
+            "success": true
+          },
+          "health": null,
+          "models": null
+        },
+        "errorBehavior": {
+          "code400": "Invalid frame type",
+          "code401": "Unknown",
+          "code404": "Unknown",
+          "code503": "Unknown"
+        },
+        "timing": {
+          "avgResponseTime": 152.47,
+          "minResponseTime": 151,
+          "maxResponseTime": 163,
+          "stdDeviation": 2.37,
+          "handshakeTime": 2000,
+          "connectionTime": 1000
+        },
+        "dataPatterns": {
+          "sessionCount": 0,
+          "modelIds": [],
+          "channelTypes": [],
+          "nodePlatforms": [],
+          "uniqueTokens": [
+            "0da9a0c0ff85cd342405a926931aae12e89aa9576e45ef392b42d4b2b7221745"
+          ]
+        },
+        "stateVersioning": {
+          "present": false,
+          "presenceVersion": null,
+          "healthVersion": null
+        }
+      },
+      "comparison": {
+        "targetHost": "178.62.226.116",
+        "isLikelyHoneypot": true,
+        "confidence": 100,
+        "matchScore": 90,
+        "differences": [],
+        "similarities": [
+          "Identical error messages: 400: \"Invalid frame type\"",
+          "Protocol version and frame types match exactly",
+          "Tick interval matches: nullms vs nullms"
+        ],
+        "recommendations": [
+          "⚠️  HIGH RISK: Target is likely a honeypot (100% confidence)",
+          "DO NOT send sensitive data or credentials to this endpoint",
+          "Monitor for any logging/tracking behavior",
+          "Key indicators: Very low method coverage (<10%) - most methods return errors; Error messages match honeypot pattern (100% identical); Suspicious timing: avg=152.47ms, stddev=2.37ms",
+          "No methods are functional - this may be a decoy or misconfigured instance",
+          "No heartbeat/tick events - verify the instance is actually operational"
+        ],
+        "evidence": {
+          "methodCoverage": 0,
+          "errorPatterns": [
+            "400: \"Invalid frame type\""
+          ],
+          "timingAnomaly": true,
+          "dataRealism": 70,
+          "suspiciousFeatures": [
+            "Very low method coverage (<10%) - most methods return errors",
+            "Error messages match honeypot pattern (100% identical)",
+            "Suspicious timing: avg=152.47ms, stddev=2.37ms",
+            "Only receives connect.challenge event, no operational events",
+            "Has tokens but no sessions (data inconsistency)"
+          ]
+        }
+      }
+    }
+  ]
+}
