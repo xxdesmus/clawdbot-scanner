@@ -487,7 +487,7 @@ The remaining 12 methods return expected error codes, indicating they are correc
 
 **Related Files:**
 - [README.md](./README.md) - Project overview
-- [AGENTS.md](./AGENTS.md) - Multi-agent architecture
+- [ARCHITECTURE.md](./ARCHITECTURE.md) - Multi-agent architecture
 - `src/protocol/client.ts` - WebSocket client implementation
 - `src/protocol/handshake.ts` - Authentication flow
 - `src/protocol/types.ts` - Protocol type definitions

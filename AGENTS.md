@@ -1,407 +1,356 @@
-# Multi-Agent Architecture
+# Development Guidelines for AI Agents
 
-This project was built using a **4-agent parallel development architecture**, where independent specialized agents worked simultaneously on different components of the scanner.
+This guide provides essential development guidelines for AI coding agents working on the Clawdbot Scanner codebase.
 
-## Architecture Overview
+## Build, Lint & Test Commands
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Clawdbot Scanner                         │
-├─────────────────────────────────────────────────────────────┤
-│                                                             │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐     │
-│  │   Protocol   │  │  Discovery   │  │   Analysis   │     │
-│  │    Agent     │  │    Agent     │  │    Agent     │     │
-│  │   (Week 1)   │  │   (Week 1)   │  │   (Week 2)   │     │
-│  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘     │
-│         │                 │                 │              │
-│         └─────────────────┴─────────────────┘              │
-│                           │                                │
-│                  ┌────────┴─────────┐                      │
-│                  │   Report Agent   │                      │
-│                  │    (Week 4)      │                      │
-│                  └──────────────────┘                      │
-│                                                             │
-└─────────────────────────────────────────────────────────────┘
+### Build
+```bash
+npm run build           # Compile TypeScript to dist/
+tsc                     # Direct TypeScript compilation
 ```
 
-## Agent 1: Protocol Agent (Week 1)
+### Run
+```bash
+npm start               # Run scanner CLI
+npm run dev             # Build and run (development)
+node dist/index.js      # Direct execution
+```
 
-**Responsibility:** WebSocket client and Clawdbot protocol implementation
+### Testing
+```bash
+npm test                          # Run all tests
+npm run test:watch               # Watch mode for TDD
+npm test -- fingerprint.test.ts  # Run single test file
+npm test -- -t "test name"       # Run specific test by name
+jest src/analysis/__tests__/     # Run tests in directory
+```
 
-### Deliverables
+**Test File Locations:**
+- Co-located: `src/<module>/__tests__/<module>.test.ts`
+- Example: `src/analysis/__tests__/fingerprint.test.ts`
 
-- ✅ WebSocket client (`src/protocol/client.ts`, 372 lines)
-- ✅ Connection management with timeout handling
-- ✅ Request/response correlation with ID tracking
-- ✅ Event emitter for server events
-- ✅ Connect handshake (`src/protocol/handshake.ts`, 89 lines)
-- ✅ 32 protocol method definitions (`src/protocol/methods.ts`)
-- ✅ TypeScript type definitions (`src/protocol/types.ts`)
-- ✅ CLI scanner tool (`src/index.ts`)
+### Linting
+```bash
+# No linter configured - relies on TypeScript strict mode
+tsc --noEmit           # Type check without compilation
+```
 
-### Key Features
+## Project Structure
 
-- **Proper Protocol Framing:**
-  - Request: `{type: "req", id: "req_123", method: "health", params: {}}`
-  - Response: `{type: "res", id: "req_123", ok: true, payload: {...}}`
+```
+src/
+├── protocol/          # WebSocket client & Clawdbot protocol
+│   ├── client.ts      # Main client class
+│   ├── handshake.ts   # Authentication flow
+│   ├── methods.ts     # 32 protocol methods
+│   └── types.ts       # Protocol types
+├── discovery/         # Target discovery (Shodan, mDNS)
+├── analysis/          # Fingerprinting & honeypot detection
+│   └── __tests__/     # Co-located tests
+├── output/            # Database & reporting
+│   └── __tests__/
+├── index.ts           # Scanner CLI
+├── cli-analyze.ts     # Analysis CLI
+├── cli-discover.ts    # Discovery CLI
+└── cli-report.ts      # Reporting CLI
+```
 
-- **Authentication Flow:**
-  1. Connect to WebSocket
-  2. Receive `connect.challenge` event
-  3. Call `connect` method with full parameters
-  4. Authenticated and ready for method calls
+## Code Style Guidelines
 
-- **Event Handling:**
-  - `connect.challenge` - Initial challenge (handled internally)
-  - `tick` - Heartbeat events (every 15s)
-  - `presence` - Client notifications
-  - `health` - Health status changes
-  - `state` - State updates
-
-### Challenges Overcome
-
-**Problem 1:** Initial 400 "Invalid frame type" errors  
-**Solution:** Added `type: "req"` field to all requests
-
-**Problem 2:** 401 "Not authenticated" errors  
-**Solution:** Replaced custom handshake with proper `connect` method call:
+### Imports
 ```typescript
-await this.request('connect', {
-  nonce: challenge.nonce,
-  ts: challenge.ts,
-  client: 'clawdbot-scanner/1.0.0',
-  version: '1.0.0'
+// 1. Node built-ins
+import { EventEmitter } from 'events';
+
+// 2. External dependencies
+import WebSocket from 'ws';
+
+// 3. Internal modules (relative imports)
+import { ConnectResponse, MethodRequest } from './types';
+import { HandshakeManager } from './handshake';
+```
+
+**Rules:**
+- Group by: built-ins, external deps, internal modules
+- Use named imports for clarity: `import { specific } from 'module'`
+- Relative imports for internal code
+- No barrel exports (no index.ts re-exports)
+
+### TypeScript Types
+
+**Strict Mode:** Always enabled (`tsconfig.json` has `"strict": true`)
+
+```typescript
+// ✅ GOOD - Explicit interfaces
+export interface ClientOptions {
+  connectionTimeout?: number;
+  requestTimeout?: number;
+  debug?: boolean;
+}
+
+// ✅ GOOD - Explicit return types
+async function connect(host: string, port: number): Promise<void> {
+  // ...
+}
+
+// ✅ GOOD - Strict null checks
+private ws?: WebSocket;  // Explicitly optional
+if (!this.ws) throw new Error('Not connected');
+
+// ❌ AVOID - `any` type (use sparingly)
+function process(data: any) { }  // Only if truly dynamic
+
+// ✅ BETTER - Use proper typing
+function process(data: Record<string, unknown>) { }
+```
+
+**Type Definitions:**
+- Define in `types.ts` within each module
+- Export interfaces, not types (for extensibility)
+- Use JSDoc for complex types
+
+### Naming Conventions
+
+```typescript
+// Classes: PascalCase
+class ClawdbotProtocolClient { }
+class Fingerprinter { }
+
+// Interfaces: PascalCase (no I-prefix)
+interface ClientOptions { }
+interface Fingerprint { }
+
+// Functions/Methods: camelCase
+function performHandshake() { }
+async connect() { }
+
+// Constants: UPPER_SNAKE_CASE
+const MAX_RETRIES = 3;
+const DEFAULT_TIMEOUT = 5000;
+
+// Private members: camelCase with private keyword
+private requestId: number;
+private handleMessage() { }
+
+// Files: kebab-case
+client.ts
+fingerprint.test.ts
+cli-analyze.ts
+```
+
+### Formatting
+
+```typescript
+// 2 spaces for indentation (implicit from codebase)
+// Single quotes for strings
+const message = 'hello';
+
+// Template literals for interpolation
+const url = `ws://${host}:${port}`;
+
+// Semicolons: Required
+const value = 10;
+
+// Line length: ~100 chars (not enforced, use judgment)
+
+// Object/Array formatting
+const config = {
+  timeout: 5000,
+  retries: 3,
+  debug: false,
+};
+
+const methods = [
+  'health',
+  'status',
+  'channels.status',
+];
+```
+
+### Error Handling
+
+```typescript
+// ✅ GOOD - Typed error handling
+try {
+  await client.connect(host, port);
+} catch (error) {
+  if (error instanceof Error) {
+    console.error('Connection failed:', error.message);
+  }
+  throw error;
+}
+
+// ✅ GOOD - Custom errors with context
+if (!this.connected) {
+  throw new Error('Not connected to server');
+}
+
+// ✅ GOOD - Promise rejection with Error objects
+reject(new Error(`Timeout waiting for response to ${id}`));
+
+// ✅ GOOD - Validation with clear messages
+if (port < 1 || port > 65535) {
+  throw new Error(`Invalid port: ${port}`);
+}
+```
+
+### Async/Await
+
+```typescript
+// ✅ GOOD - Async/await preferred over promises
+async function scan(target: Target): Promise<ScanResult> {
+  await client.connect(target.host, target.port);
+  const result = await client.probeAllMethods();
+  return result;
+}
+
+// ✅ GOOD - Promise constructor for event-based code
+private waitForEvent(eventName: string): Promise<any> {
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => {
+      reject(new Error(`Timeout waiting for ${eventName}`));
+    }, this.timeout);
+    
+    this.once(eventName, (data) => {
+      clearTimeout(timeout);
+      resolve(data);
+    });
+  });
+}
+```
+
+### Comments & Documentation
+
+```typescript
+/**
+ * JSDoc for public APIs and complex functions
+ */
+export class Fingerprinter {
+  /**
+   * Analyze scan results and extract identifying features
+   * @param scanResult - Complete scan result from protocol client
+   * @returns Fingerprint object with 8 feature categories
+   */
+  analyze(scanResult: ScanResult): Fingerprint {
+    // ...
+  }
+}
+
+// Inline comments for complex logic
+// Calculate standard deviation of response times
+const variance = times.reduce((sum, t) => sum + Math.pow(t - mean, 2), 0) / times.length;
+const stdDev = Math.sqrt(variance);
+
+// TODO comments for future work
+// TODO: Add support for custom fingerprint weights
+```
+
+## Testing Guidelines
+
+```typescript
+// Use descriptive test names
+describe('Fingerprinter', () => {
+  let fingerprinter: Fingerprinter;
+  
+  beforeEach(() => {
+    fingerprinter = new Fingerprinter();
+  });
+  
+  describe('analyze', () => {
+    it('should extract working methods from scan results', () => {
+      const result = fingerprinter.analyze(mockScanResult);
+      expect(result.features.methods).toContain('health');
+    });
+    
+    it('should calculate timing statistics correctly', () => {
+      const result = fingerprinter.analyze(mockScanResult);
+      expect(result.timing.avgResponseTime).toBeGreaterThan(0);
+    });
+  });
 });
 ```
 
-**Result:** 20/32 methods working (62.5% success rate)
+**Testing Principles:**
+- Use `beforeEach` for test setup
+- Mock external dependencies (WebSocket, database)
+- Test behavior, not implementation
+- Aim for meaningful assertions
 
-### Files
+## Common Patterns
 
-```
-src/protocol/
-├── client.ts        # 372 lines - Main WebSocket client
-├── handshake.ts     # 89 lines - Connect handshake
-├── methods.ts       # 32 method definitions
-└── types.ts         # TypeScript interfaces
-src/index.ts         # CLI scanner entry point
-```
-
-## Agent 2: Discovery Agent (Week 1)
-
-**Responsibility:** Target discovery via Shodan and mDNS
-
-### Deliverables
-
-- ✅ Shodan API integration (`src/discovery/shodan.ts`)
-- ✅ mDNS service discovery (`src/discovery/mdns.ts`)
-- ✅ Target management (`src/discovery/targets.ts`)
-- ✅ CLI discovery tool (`src/cli-discover.ts`)
-- ✅ Sample targets file
-
-### Key Features
-
-- **Shodan Integration:**
-  - Query: `product:"Clawdbot Gateway"`
-  - Filters: Open ports, active services
-  - Pagination support
-  - Rate limiting
-  - API key from `.env`
-
-- **mDNS Discovery:**
-  - Service type: `_clawdbot._tcp.local`
-  - Local network scanning
-  - Timeout configuration
-  - Service metadata extraction
-
-- **Target Management:**
-  - Deduplication by host:port
-  - Filtering by criteria
-  - Batch operations
-  - JSON export/import
-
-### Discovery Results
-
-From internet-wide Shodan scans:
-- **Expected:** 0-5 real Clawdbot instances (rare in the wild)
-- **Found:** Honeypots, test servers, research instances
-- **Validation:** Use analysis agent to distinguish real from fake
-
-### Files
-
-```
-src/discovery/
-├── shodan.ts        # Shodan API client
-├── mdns.ts          # mDNS service discovery
-└── targets.ts       # Target management
-src/cli-discover.ts  # CLI discovery tool
-sample-targets.json  # Example target list
-```
-
-## Agent 3: Analysis Agent (Week 2)
-
-**Responsibility:** Fingerprinting and honeypot detection
-
-### Deliverables
-
-- ✅ Feature extraction (`src/analysis/fingerprint.ts`, 198 lines)
-- ✅ Honeypot detection (`src/analysis/comparator.ts`, 245 lines)
-- ✅ Known fingerprints database (`src/analysis/known-fingerprints.ts`)
-- ✅ CLI analysis tool (`src/cli-analyze.ts`)
-- ✅ 35 passing tests
-
-### Key Features
-
-- **8 Feature Categories:**
-  1. **Protocol Features** - Method support matrix, error patterns
-  2. **Behavioral Features** - Response times, consistency
-  3. **State Features** - Version tracking, snapshots
-  4. **Event Features** - Tick intervals, event types
-  5. **Error Features** - Error codes, messages, patterns
-  6. **Timing Features** - Latency distribution, jitter
-  7. **Content Features** - Response structure, data formats
-  8. **Network Features** - Connection stability, transport
-
-- **Honeypot Detection:**
-  - Weighted similarity scoring
-  - Confidence levels (0-100%)
-  - Assessment: Honeypot / Likely Honeypot / Uncertain / Likely Legitimate / Legitimate
-  - Detailed deviation analysis
-
-- **Comparison Algorithm:**
-  ```
-  For each feature category:
-    similarity = compare(target, known_fingerprint)
-    weighted_score = similarity * category_weight
+### Event Emitters
+```typescript
+// Extend EventEmitter for event-driven classes
+export class ClawdbotProtocolClient extends EventEmitter {
+  // Emit typed events
+  this.emit('tick', event.payload);
   
-  total_confidence = average(weighted_scores)
-  ```
-
-### Analysis Results
-
-**Against Honeypot (178.62.226.116:18789):**
-- Methods: 20/32 working (62.5%)
-- Events: Tick every 15s
-- Errors: Expected patterns (503/504/412)
-- **Confidence:** 74% "Likely Legitimate"
-- **Irony:** Our honeypot looks so real, the scanner thinks it's legitimate!
-
-### Files
-
-```
-src/analysis/
-├── fingerprint.ts          # 198 lines - Feature extraction
-├── comparator.ts           # 245 lines - Honeypot detection
-└── known-fingerprints.ts   # Known signatures
-src/cli-analyze.ts          # CLI analysis tool
-tests/fingerprint.test.ts   # 15 tests
-tests/comparator.test.ts    # 20 tests
+  // Listen with proper typing
+  client.on('tick', (payload: TickEvent) => { });
+}
 ```
 
-## Agent 4: Report Agent (Week 4)
+### Configuration
+```typescript
+// Use interfaces with defaults
+interface Options {
+  timeout?: number;
+  debug?: boolean;
+}
 
-**Responsibility:** Persistence, dashboards, and multi-format exports
-
-### Deliverables
-
-- ✅ SQLite database (`src/output/database.ts`, 156 lines)
-- ✅ Report generator (`src/output/reporter.ts`, 312 lines)
-- ✅ Multi-format exporter (`src/output/exporter.ts`, 198 lines)
-- ✅ CLI reporting tool (`src/cli-report.ts`)
-- ✅ 182 passing tests
-
-### Key Features
-
-- **Database Schema:**
-  - `scans` table - Scan metadata and results
-  - `methods` table - Individual method probe results
-  - `events` table - Captured server events
-  - Indexed by target, timestamp, method
-  - Full-text search support
-
-- **Export Formats:**
-  1. **HTML Dashboards** - Interactive charts, tables (light/dark themes)
-  2. **JSON** - Complete structured data
-  3. **Markdown** - Human-readable summaries
-  4. **CSV** - Spreadsheet analysis (summary & detailed)
-
-- **HTML Dashboard Features:**
-  - Overview statistics
-  - Method success rates
-  - Event timelines
-  - Error distribution charts
-  - Target comparison tables
-  - Responsive design
-  - Dark mode support
-
-- **Statistics:**
-  - Total scans
-  - Unique targets
-  - Success rates
-  - Average response times
-  - Event frequencies
-  - Error patterns
-
-### Generated Reports
-
-From `final-reports/`:
-- `dashboard.html` (8.8K) - Interactive light theme
-- `dashboard-dark.html` (8.8K) - Interactive dark theme
-- `full-report.json` (7.0K) - Complete JSON
-- `report.md` (655B) - Markdown summary
-- `scans-summary.csv` (160B) - CSV summary
-- `scans-detailed.csv` (78B) - Detailed CSV
-- `summary.json` (435B) - Statistics JSON
-
-### Files
-
-```
-src/output/
-├── database.ts       # 156 lines - SQLite storage
-├── reporter.ts       # 312 lines - HTML/JSON/MD/CSV
-└── exporter.ts       # 198 lines - Multi-format exports
-src/cli-report.ts     # CLI reporting tool
-tests/database.test.ts   # 82 tests
-tests/reporter.test.ts   # 50 tests
-tests/exporter.test.ts   # 50 tests
-final-reports/           # Generated reports
-production-scans.db      # SQLite database (28KB)
+constructor(options: Options = {}) {
+  this.options = {
+    timeout: options.timeout || 5000,
+    debug: options.debug || false,
+    ...options,
+  };
+}
 ```
 
-## Agent Coordination
+## Protocol-Specific Rules
 
-### Parallel Development Timeline
+### WebSocket Frames
+```typescript
+// All protocol frames MUST have a `type` field
+const request = {
+  type: 'req',              // Required!
+  id: 'req_123',
+  method: 'health',
+  params: {},
+};
 
-```
-Week 1: Protocol Agent + Discovery Agent (parallel)
-  ├── Protocol: WebSocket client, handshake, 32 methods
-  └── Discovery: Shodan API, mDNS, target management
-
-Week 2: Analysis Agent (depends on Protocol Agent)
-  └── Analysis: Fingerprinting, comparison, detection (35 tests)
-
-Week 4: Report Agent (depends on all agents)
-  └── Report: Database, dashboards, exports (182 tests)
-```
-
-### Integration Points
-
-1. **Protocol → Analysis**
-   - Scan results JSON → Fingerprinter
-   - Event data → Behavioral analysis
-
-2. **Discovery → Protocol**
-   - Target list → Scanner batch processing
-   - Service metadata → Analysis context
-
-3. **Analysis → Report**
-   - Fingerprints → Database storage
-   - Confidence scores → Dashboard charts
-
-4. **All → Report**
-   - Scan results → Database persistence
-   - Statistics → Multi-format exports
-
-### Communication Protocol
-
-Each agent produced well-defined outputs:
-
-- **Protocol Agent:** `ScanResult` JSON
-- **Discovery Agent:** `Target[]` JSON
-- **Analysis Agent:** `AnalysisResult` JSON
-- **Report Agent:** HTML/JSON/MD/CSV files
-
-## Lessons Learned
-
-### What Worked Well
-
-1. **Clear Boundaries:** Each agent had well-defined responsibilities
-2. **Parallel Execution:** Agents 1 & 2 ran simultaneously (Week 1)
-3. **Test Coverage:** 217 tests caught integration issues early
-4. **JSON Communication:** Standard format enabled easy integration
-5. **Independent Testing:** Each agent tested in isolation first
-
-### Challenges
-
-1. **Protocol Debugging:** Took multiple iterations to get framing right
-2. **Dependency Management:** Agent 4 needed all others complete
-3. **Integration Testing:** Final integration revealed edge cases
-4. **Documentation Sync:** Keeping docs updated across agents
-
-### Best Practices
-
-1. **Start with Protocol:** Get client working first
-2. **Test Early:** Write tests before integration
-3. **Document Interfaces:** Clear JSON schemas
-4. **Version Control:** Commit after each agent milestone
-5. **Iterative Refinement:** Fix bugs in focused sessions
-
-## Project Metrics
-
-### Code Distribution
-
-```
-Protocol Agent:   ~800 lines (11%)
-Discovery Agent:  ~600 lines (8%)
-Analysis Agent:   ~1,200 lines (16%)
-Report Agent:     ~1,400 lines (19%)
-Tests:            ~3,400 lines (46%)
-───────────────────────────────────
-Total:            ~7,400 lines
+const response = {
+  type: 'res',              // Required!
+  id: 'req_123',
+  ok: true,
+  payload: { status: 'healthy' },
+};
 ```
 
-### Test Coverage
+### Method Probing
+```typescript
+// Use request/response correlation with IDs
+private generateRequestId(): string {
+  return `req_${++this.requestId}`;
+}
 
-```
-Protocol Agent:   32 methods tested
-Analysis Agent:   35 passing tests
-Report Agent:     182 passing tests
-───────────────────────────────────
-Total:            217 passing tests (100%)
-```
-
-### Development Time
-
-```
-Protocol Agent:   Week 1 (parallel with Discovery)
-Discovery Agent:  Week 1 (parallel with Protocol)
-Analysis Agent:   Week 2 (sequential, depends on Protocol)
-Report Agent:     Week 4 (sequential, depends on all)
-Bug Fixes:        Various (protocol framing, handshake)
-───────────────────────────────────
-Total:            ~4 weeks of development
+// Always set timeouts for requests
+const timeout = setTimeout(() => {
+  reject(new Error('Request timeout'));
+}, this.options.requestTimeout);
 ```
 
-## Future Enhancements
+## File References
 
-### Potential Agent 5: Machine Learning
+When referencing code locations in documentation or issues:
+```
+src/protocol/client.ts:124    # Function at line 124
+src/analysis/fingerprint.ts   # General file reference
+```
 
-Could add ML-based detection:
-- Train on real vs honeypot patterns
-- Anomaly detection
-- Behavioral clustering
-- Confidence calibration
+## Related Documentation
 
-### Potential Agent 6: Active Probing
-
-Could add deeper analysis:
-- Stress testing
-- Fuzzing protocol methods
-- State manipulation attempts
-- Resource exhaustion detection
-
-### Integration Improvements
-
-- **Real-time Scanning:** Background service mode
-- **API Server:** REST API for scan scheduling
-- **Web UI:** Interactive dashboard for scan management
-- **Alerting:** Notifications for honeypot detections
-
-## Conclusion
-
-The 4-agent architecture enabled rapid parallel development while maintaining clean separation of concerns. Each agent was independently testable and produced well-defined outputs that integrated seamlessly.
-
-**Final Result:** A fully functional Clawdbot scanner with 62.5% protocol coverage, 74% detection accuracy, and comprehensive reporting capabilities.
-
-See [README.md](./README.md) for usage instructions and [PROTOCOL_FIX.md](./PROTOCOL_FIX.md) for debugging details.
+- **ARCHITECTURE.md** - Multi-agent development architecture
+- **PROTOCOL_FIX.md** - Protocol debugging journey
+- **README.md** - User-facing documentation

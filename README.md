@@ -48,7 +48,7 @@ Built using a **4-agent parallel development approach**:
 3. **Analysis Agent** - Fingerprinting + honeypot detection
 4. **Report Agent** - Database, dashboards, multi-format exports
 
-See [AGENTS.md](./AGENTS.md) for detailed architecture documentation.
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for detailed architecture documentation.
 
 ## Installation
 
@@ -416,4 +416,4 @@ MIT
 
 ## Acknowledgments
 
-Built with a 4-agent parallel architecture. See [AGENTS.md](./AGENTS.md) for the development story.
+Built with a 4-agent parallel architecture. See [ARCHITECTURE.md](./ARCHITECTURE.md) for the development story.
